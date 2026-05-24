@@ -1,0 +1,9 @@
+Service Auth type: PythonAuth exposing port: 5000
+Auth maps to host port 5000
+Auth env KEY = "12345"
+Auth env DEBUG = "True"
+Auth env ALLOWED_HOSTS = "*"
+
+Service UserDB type: Mongo exposing port: 27017
+
+Auth depends on UserDB.

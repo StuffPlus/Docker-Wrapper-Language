@@ -1,0 +1,29 @@
+Manifest-Version: 1.0
+Automatic-Module-Name: org.xtext.example.dockerwrapper
+Bundle-ManifestVersion: 2
+Bundle-Name: org.xtext.example.dockerwrapper
+Bundle-Vendor: My Company
+Bundle-Version: 1.0.0.qualifier
+Bundle-SymbolicName: org.xtext.example.dockerwrapper; singleton:=true
+Bundle-ActivationPolicy: lazy
+Require-Bundle: org.eclipse.xtext,
+ org.eclipse.xtext.xbase,
+ org.eclipse.equinox.common;bundle-version="3.19.0",
+ org.eclipse.emf.ecore,
+ org.eclipse.xtext.xbase.lib;bundle-version="2.42.0",
+ org.eclipse.emf.common,
+ org.antlr.runtime;bundle-version="[3.2.0,3.2.1)"
+Bundle-RequiredExecutionEnvironment: JavaSE-21
+Export-Package: org.xtext.example.dockerwrapper.validation,
+ org.xtext.example.dockerwrapper.parser.antlr.internal,
+ org.xtext.example.dockerwrapper.scoping,
+ org.xtext.example.dockerwrapper.dwrap,
+ org.xtext.example.dockerwrapper,
+ org.xtext.example.dockerwrapper.parser.antlr,
+ org.xtext.example.dockerwrapper.dwrap.util,
+ org.xtext.example.dockerwrapper.serializer,
+ org.xtext.example.dockerwrapper.generator,
+ org.xtext.example.dockerwrapper.services,
+ org.xtext.example.dockerwrapper.dwrap.impl
+Import-Package: org.apache.log4j
+

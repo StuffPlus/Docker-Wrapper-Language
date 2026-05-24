@@ -1,0 +1,21 @@
+// Frontend: React app with scaling and specific version
+Service Frontend type: ReactApp version: "18.2" exposing port: 3000
+Frontend maps to host port 80
+Frontend replicas 3
+Frontend env NODE_ENV = "production"
+
+// Backend: Node API with dependencies and volume for logs
+Service Backend type: NodeAPI exposing port: 8080
+Backend depends on Database.
+Backend env DB_HOST = "database"
+Backend env DB_USER = "admin"
+Backend mounts "./logs" to "/app/logs"
+Backend depends on Redis.
+
+// Database: Storage with persisted data
+Service Database type: Postgres version: "14" exposing port: 5432
+Database mounts "./pgdata" to "/var/lib/postgresql/data"
+Database env POSTGRES_PASSWORD = "secretpassword"
+
+// Redis: Cache
+Service Redis type: Redis exposing port: 6379

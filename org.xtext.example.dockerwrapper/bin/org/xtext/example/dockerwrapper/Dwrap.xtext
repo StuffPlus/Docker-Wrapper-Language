@@ -1,0 +1,37 @@
+grammar org.xtext.example.dockerwrapper.Dwrap with org.eclipse.xtext.common.Terminals
+
+generate dwrap "http://www.xtext.org/example/dockerwrapper/Dwrap"
+
+// The root of your document, which contains a list of statements
+Architecture:
+    statements+=Statement*;
+
+
+// A statement can be a Service, a Dependency, or a Port Mapping
+Statement:
+    Service | Dependency | Mapping | EnvironmentVariable | Volume | ReplicaConfig;
+
+// Example: Service Backend type: NodeApp version: "1.0" exposing port: 8080
+Service:
+    'Service' name=ID 'type:' type=ID ('version:' version=STRING)? 'exposing' 'port:' port=INT;
+
+// Example: Backend depends on Database. 
+// Notice how we use [Service] here! This tells Xtext to create a cross-reference.
+Dependency:
+    source=[Service] 'depends' 'on' target=[Service] '.';
+
+// Example: Backend maps to host port 80
+Mapping:
+    service=[Service] 'maps' 'to' 'host' 'port' hostPort=INT;
+
+// Example: Backend env DEBUG = "true"
+EnvironmentVariable:
+    service=[Service] 'env' key=ID '=' value=STRING;
+
+// Example: Database mounts "./data" to "/var/lib/mysql"
+Volume:
+    service=[Service] 'mounts' hostPath=STRING 'to' containerPath=STRING;
+
+// Example: Backend replicas 3
+ReplicaConfig:
+    service=[Service] 'replicas' count=INT;

@@ -1,0 +1,4 @@
+Service Backend type: NodeApp exposing port: 8080 
+Service Database type: Postgres exposing port: 5432
+Backend depends on Database. 
+Backend maps to host port 80
