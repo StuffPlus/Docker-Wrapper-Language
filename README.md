@@ -1,6 +1,6 @@
 # Docker Wrapper Language (Dwrap)
 
-A Domain-Specific Modeling Language (DSML) for defining Docker Compose architectures with design-time validation and automated code generation.
+A Domain-Specific Modelling Language (DSML) for defining Docker Compose architectures with design-time validation and automated code generation.
 
 ## Overview
 In modern software development, orchestrating microservices using tools like Docker Compose can be highly repetitive and prone to structural errors. **Dwrap** simplifies this process by providing a high-level, declarative abstraction. It allows developers to focus on the architecture and relationships between services rather than the low-level, heavily nested YAML syntax. 
@@ -23,13 +23,13 @@ Backend maps to host port 80
 ### 1. Static Semantic Validations
 The Xtext-based editor provides real-time validation to catch common infrastructure errors instantly:
 * **Name Uniqueness:** Ensures all services have unique identifiers, preventing silent overwriting issues common in standard YAML.
-* **Host Port Conflicts:** Analyzes all mapping statements to prevent multiple distinct services from attempting to bind to the same host port.
+* **Host Port Conflicts:** Analyses all mapping statements to prevent multiple distinct services from attempting to bind to the same host port.
 * **Self-Reference Prevention:** A foundational check ensuring a service cannot logically depend on itself.
 * **Cyclic Dependencies:** Uses depth-first search to traverse the dependency tree and detect circular loops (e.g., A -> B -> A), preventing Docker boot hangs.
 * **Reachability Analysis:** Flags isolated services with a warning if they are not connected to the wider architecture via dependencies or active port mappings.
 
 ### 2. Automated Code Generation
-Dwrap utilizes an Xtend-based Model-to-Text (M2T) compiler. When you save a valid `.dwrap` file, the generator dynamically aggregates the flattened statements and automatically produces a standard `docker-compose-<filename>.yml` configuration file in the `src-gen` folder.
+Dwrap utilises an Xtend-based Model-to-Text (M2T) compiler. When you save a valid `.dwrap` file, the generator dynamically aggregates the flattened statements and automatically produces a standard `docker-compose-<filename>.yml` configuration file in the `src-gen` folder.
 
 Generated `docker-compose.yml` structure for the example above:
 ```yaml
